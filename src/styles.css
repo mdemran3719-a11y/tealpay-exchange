@@ -140,8 +140,18 @@
     border-color: var(--color-border);
   }
 
+  html {
+    background-color: var(--color-background);
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
+  }
+
   body {
-    background: var(--gradient-page) fixed;
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
@@ -160,7 +170,6 @@
   box-shadow:
     var(--shadow-glow),
     inset 0 1px 0 oklch(1 0 0 / 10%);
-  backdrop-filter: blur(14px);
 }
 
 /* Neutral frosted surface: buttons, toggle track, bell. */
@@ -202,4 +211,81 @@
 
 @utility text-glow {
   filter: drop-shadow(0 0 6px color-mix(in oklab, var(--primary) 70%, transparent));
+}
+
+/* Page backdrop on its own layer, so scrolling never repaints the gradient. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--gradient-page);
+  pointer-events: none;
+}
+
+/* Instant, springy press feedback for anything tappable. */
+@utility press {
+  transition:
+    transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 140ms ease,
+    color 140ms ease;
+  &:active {
+    transform: scale(0.94);
+  }
+}
+
+/* Smooth changes: pages cross-fade, the Send/Receive highlight slides, the menu stays put. */
+@utility toggle-thumb {
+  view-transition-name: toggle-thumb;
+}
+
+@utility nav-static {
+  view-transition-name: nav-bottom;
+}
+
+@utility nav-static-side {
+  view-transition-name: nav-side;
+}
+
+@utility order-list {
+  view-transition-name: order-list;
+}
+
+::view-transition-group(*) {
+  animation-duration: 220ms;
+  animation-timing-function: cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 160ms;
+}
+
+::view-transition-old(order-list) {
+  animation: 120ms ease-out both list-out;
+}
+
+::view-transition-new(order-list) {
+  animation: 240ms cubic-bezier(0.22, 0.8, 0.2, 1) both list-in;
+}
+
+@keyframes list-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes list-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }

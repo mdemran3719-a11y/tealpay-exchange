@@ -15,7 +15,7 @@ export function NotificationBell() {
     <Popover onOpenChange={(open) => open && setUnread(false)}>
       <PopoverTrigger
         aria-label="Notifications"
-        className="glass-chip relative grid size-[34px] shrink-0 place-items-center rounded-full transition hover:brightness-125"
+        className="glass-chip relative grid size-[34px] shrink-0 place-items-center rounded-full press hover:brightness-125"
       >
         <Bell className="size-[18px]" strokeWidth={1.75} aria-hidden />
         {unread && (

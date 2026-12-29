@@ -23,8 +23,8 @@ export const Route = createFileRoute("/")({
 });
 
 const toggleItem =
-  "rounded-full px-3 py-0.5 text-[14px] text-muted-foreground transition hover:text-foreground";
-const toggleActive = "toggle-active font-semibold !text-foreground";
+  "rounded-full px-3 py-0.5 text-[14px] text-muted-foreground transition-colors duration-150 hover:text-foreground";
+const toggleActive = "toggle-active toggle-thumb font-semibold !text-foreground";
 
 function OrdersPage() {
   const { mode } = Route.useSearch();
@@ -58,7 +58,7 @@ function OrdersPage() {
         <NotificationBell />
       </header>
 
-      <section className="mt-5 grid gap-2 md:grid-cols-2 xl:grid-cols-3" aria-label={`${side} orders`}>
+      <section className="order-list mt-3 grid gap-1.5 md:grid-cols-2 xl:grid-cols-3" aria-label={`${side} orders`}>
         {orders.map((order) => (
           <OrderCard key={order.id} order={order} added={added.includes(order.id)} onAdd={addOrder} />
         ))}
