@@ -1,4 +1,4 @@
-import { Check, Coins } from "lucide-react";
+import { Check } from "lucide-react";
 
 import { formatBdt, formatUsd, orderAmounts, type Order } from "@/lib/orders";
 import { cn } from "@/lib/utils";
@@ -8,6 +8,29 @@ type Props = {
   added: boolean;
   onAdd: (order: Order) => void;
 };
+
+/** Filled gold coin stack, as in the reference design. */
+function CoinStack({ className }: { className?: string }) {
+  const edge = "var(--gold-foreground)";
+  return (
+    <svg viewBox="0 0 20 20" className={className} aria-hidden>
+      {[13.5, 9.5, 5.5].map((y) => (
+        <g key={y} fill="currentColor" stroke={edge} strokeWidth="0.9">
+          <path d={`M1.5 ${y}v3c0 1.5 2.7 2.6 6 2.6s6-1.1 6-2.6v-3z`} />
+          <ellipse cx="7.5" cy={y} rx="6" ry="2.6" />
+        </g>
+      ))}
+      <circle cx="14" cy="14" r="5" fill="currentColor" stroke={edge} strokeWidth="1" />
+      <path
+        d="M15.6 12.4c-.4-.5-1-.7-1.6-.7-.9 0-1.6.5-1.6 1.2 0 1.6 3.2.7 3.2 2.3 0 .7-.7 1.2-1.6 1.2-.7 0-1.3-.3-1.7-.8M14 10.9v6.2"
+        fill="none"
+        stroke={edge}
+        strokeWidth="0.9"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
 
 export function OrderCard({ order, added, onAdd }: Props) {
   const a = orderAmounts(order.usd);
@@ -27,7 +50,7 @@ export function OrderCard({ order, added, onAdd }: Props) {
           {order.method}
         </span>
         <span className="mt-px ml-auto text-[11px] text-muted-foreground">{order.time}</span>
-        <span className="price-pill -mr-2 ml-1 min-w-[46px] rounded-[9px] px-2 text-center text-[17px] leading-[19px] font-extrabold tracking-tight">
+        <span className="price-pill -mr-1.5 ml-1 min-w-[50px] rounded-[10px] px-2 text-center text-[19px] leading-[22px] font-extrabold tracking-tight">
           {formatUsd(order.usd)}
         </span>
       </header>
@@ -49,7 +72,7 @@ export function OrderCard({ order, added, onAdd }: Props) {
 
       <footer className="mt-0.5 flex items-center justify-between">
         <p className="flex items-center gap-1.5 text-[12.5px] leading-5 font-bold text-gold">
-          <Coins className="size-[15px]" strokeWidth={2.25} aria-hidden />
+          <CoinStack className="size-[17px]" />
           {formatBdt(a.profitBdt)}
         </p>
         <button
@@ -57,7 +80,7 @@ export function OrderCard({ order, added, onAdd }: Props) {
           onClick={() => onAdd(order)}
           disabled={added}
           className={cn(
-            "glass-chip -mr-1.5 press inline-flex h-5 items-center gap-1 rounded-[8px] px-2.5 text-[12.5px] font-bold hover:brightness-125",
+            "glass-chip -mr-1 press inline-flex h-5 items-center gap-1 rounded-[8px] px-2.5 text-[12.5px] font-bold hover:brightness-125",
             added && "text-primary hover:brightness-100",
           )}
         >

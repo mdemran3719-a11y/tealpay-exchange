@@ -87,7 +87,7 @@
   color-scheme: dark;
   --radius: 0.875rem;
   --background: oklch(0.155 0.028 232);
-  --background-glow: oklch(0.25 0.045 215);
+  --background-glow: oklch(0.21 0.038 218);
   --foreground: oklch(0.985 0.005 220);
   --card: oklch(0.2 0.032 225);
   --card-foreground: var(--foreground);
@@ -131,8 +131,8 @@
     radial-gradient(120% 60% at 50% 0%, var(--background-glow), transparent 70%),
     linear-gradient(180deg, oklch(0.19 0.035 222), var(--background));
   --shadow-glow:
-    0 0 0 1px color-mix(in oklab, var(--primary) 18%, transparent),
-    0 0 16px -2px color-mix(in oklab, var(--primary) 40%, transparent);
+    0 0 0 1px color-mix(in oklab, var(--primary) 8%, transparent),
+    0 0 10px -3px color-mix(in oklab, var(--primary) 22%, transparent);
 }
 
 @layer base {
@@ -163,13 +163,13 @@
 @utility glass-card {
   background: linear-gradient(
     180deg,
-    color-mix(in oklab, var(--primary) 13%, var(--card)),
+    color-mix(in oklab, var(--primary) 7%, var(--card)),
     color-mix(in oklab, var(--card) 85%, transparent) 55%
   );
-  border: 1px solid color-mix(in oklab, var(--primary) 60%, transparent);
+  border: 1px solid color-mix(in oklab, var(--primary) 38%, transparent);
   box-shadow:
     var(--shadow-glow),
-    inset 0 1px 0 oklch(1 0 0 / 10%);
+    inset 0 1px 0 oklch(1 0 0 / 6%);
 }
 
 /* Neutral frosted surface: buttons, toggle track, bell. */
@@ -183,23 +183,23 @@
 @utility toggle-active {
   background: linear-gradient(
     180deg,
-    color-mix(in oklab, var(--primary) 65%, var(--card)),
-    color-mix(in oklab, var(--primary) 32%, var(--card))
+    color-mix(in oklab, var(--primary) 50%, var(--card)),
+    color-mix(in oklab, var(--primary) 26%, var(--card))
   );
   box-shadow:
-    0 0 12px -1px color-mix(in oklab, var(--primary) 60%, transparent),
+    0 0 8px -2px color-mix(in oklab, var(--primary) 35%, transparent),
     inset 0 1px 0 oklch(1 0 0 / 30%);
 }
 
 @utility price-pill {
   background: linear-gradient(
     180deg,
-    color-mix(in oklab, var(--success) 85%, white),
+    color-mix(in oklab, var(--success) 92%, white),
     color-mix(in oklab, var(--success) 80%, black)
   );
   color: var(--success-foreground);
   box-shadow:
-    0 0 12px -1px color-mix(in oklab, var(--success) 65%, transparent),
+    0 0 8px -2px color-mix(in oklab, var(--success) 35%, transparent),
     inset 0 1px 0 oklch(1 0 0 / 40%);
 }
 
