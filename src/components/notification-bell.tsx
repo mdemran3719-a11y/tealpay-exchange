@@ -15,11 +15,11 @@ export function NotificationBell() {
     <Popover onOpenChange={(open) => open && setUnread(false)}>
       <PopoverTrigger
         aria-label="Notifications"
-        className="glass-chip relative grid size-[34px] shrink-0 place-items-center rounded-full press hover:brightness-125"
+        className="glass-chip relative grid size-[30px] shrink-0 place-items-center rounded-full press hover:brightness-125"
       >
-        <Bell className="size-[18px]" strokeWidth={1.75} aria-hidden />
+        <Bell className="size-4" strokeWidth={1.75} aria-hidden />
         {unread && (
-          <span className="absolute top-1.5 right-2 size-[7px] rounded-full bg-primary shadow-[0_0_6px_var(--primary)]" />
+          <span className="absolute top-[5px] right-[7px] size-1.5 rounded-full bg-primary shadow-[0_0_6px_var(--primary)]" />
         )}
       </PopoverTrigger>
       <PopoverContent align="end" className="w-64 rounded-2xl p-2">

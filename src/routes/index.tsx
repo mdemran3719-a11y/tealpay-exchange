@@ -23,7 +23,7 @@ export const Route = createFileRoute("/")({
 });
 
 const toggleItem =
-  "rounded-full px-3 py-0.5 text-[14px] text-muted-foreground transition-colors duration-150 hover:text-foreground";
+  "rounded-full px-3 text-[12.5px] leading-[22px] text-muted-foreground transition-colors duration-150 hover:text-foreground";
 const toggleActive = "toggle-active toggle-thumb font-semibold !text-foreground";
 
 function OrdersPage() {
@@ -41,7 +41,7 @@ function OrdersPage() {
   return (
     <>
       <header className="flex items-center justify-between gap-3">
-        <h1 className="text-[25px] leading-none font-bold tracking-tight">Orders</h1>
+        <h1 className="text-[21px] leading-none font-bold tracking-tight">Orders</h1>
         <div className="glass-chip flex rounded-full p-[3px] !border-primary/40" role="group" aria-label="Order type">
           <Link to="/" search={{}} className={`${toggleItem} ${side === "send" ? toggleActive : ""}`} aria-current={side === "send" ? "true" : undefined}>
             Send
@@ -58,7 +58,7 @@ function OrdersPage() {
         <NotificationBell />
       </header>
 
-      <section className="order-list mt-3 grid gap-1.5 md:grid-cols-2 xl:grid-cols-3" aria-label={`${side} orders`}>
+      <section className="order-list mt-2.5 grid gap-1.5 md:grid-cols-2 xl:grid-cols-3" aria-label={`${side} orders`}>
         {orders.map((order) => (
           <OrderCard key={order.id} order={order} added={added.includes(order.id)} onAdd={addOrder} />
         ))}

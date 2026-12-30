@@ -31,7 +31,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </nav>
       </aside>
 
-      <main className="mx-auto w-full max-w-md px-2.5 pt-3 pb-24 md:max-w-3xl lg:max-w-6xl lg:px-8 lg:pb-10">
+      <main className="mx-auto w-full max-w-md px-3.5 pt-2.5 pb-20 md:max-w-3xl lg:max-w-6xl lg:px-8 lg:pb-10">
         {children}
       </main>
 
@@ -40,16 +40,16 @@ export function AppShell({ children }: { children: ReactNode }) {
         aria-label="Main"
         className="nav-bar nav-static fixed inset-x-0 bottom-0 z-40 pb-[env(safe-area-inset-bottom)] lg:hidden"
       >
-        <div className="mx-auto grid max-w-md grid-cols-[1fr_1fr_1.35fr_1fr] px-2 pt-2.5 pb-3">
+        <div className="mx-auto grid max-w-md grid-cols-[1fr_1fr_1.35fr_1fr] px-2 pt-2 pb-2.5">
           {NAV.map(({ to, label, icon: Icon }) => (
             <Link
               key={to}
               to={to}
               activeOptions={{ exact: true, includeSearch: false }}
-              className="flex flex-col items-center gap-1 text-[11px] whitespace-nowrap text-muted-foreground press hover:text-foreground"
+              className="flex flex-col items-center gap-0.5 text-[10.5px] whitespace-nowrap text-muted-foreground press hover:text-foreground"
               activeProps={{ className: "!text-primary [&_svg]:text-glow" }}
             >
-              <Icon className="size-[26px]" strokeWidth={1.5} aria-hidden />
+              <Icon className="size-[22px]" strokeWidth={1.5} aria-hidden />
               {label}
             </Link>
           ))}
