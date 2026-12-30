@@ -45,7 +45,7 @@ export const Route = createFileRoute("/my-orders")({
   component: MyOrdersPage,
 });
 
-const chip = "glass-chip flex h-[30px] items-center gap-1.5 rounded-[9px] px-2.5 text-[13px]";
+const chip = "glass-chip flex h-[26px] items-center gap-1.5 rounded-[8px] px-2.5 text-[13px]";
 
 function OrderAction({ order }: { order: MyOrder }) {
   if (order.status === "active") {
@@ -56,7 +56,7 @@ function OrderAction({ order }: { order: MyOrder }) {
           payMyOrder(order.id);
           toast.success(`Order ${order.id} marked as paid`);
         }}
-        className="gold-button -mr-1 press inline-flex h-[19px] items-center rounded-[9px] px-2.5 pt-px text-[11.5px] leading-none font-bold hover:brightness-110"
+        className="gold-button -mr-2 press inline-flex h-[21px] items-center rounded-full px-2.5 text-[11px] leading-none font-bold hover:brightness-110"
       >
         Pay Now
       </button>
@@ -67,7 +67,7 @@ function OrderAction({ order }: { order: MyOrder }) {
   return (
     <span
       className={cn(
-        "glass-chip -mr-1 inline-flex h-[19px] items-center gap-1 rounded-[9px] px-2.5 pt-px text-[11.5px] leading-none font-bold",
+        "glass-chip -mr-2 inline-flex h-[21px] items-center gap-1 rounded-full px-2.5 text-[11px] leading-none font-bold",
         done ? "text-success" : "text-muted-foreground",
       )}
     >
@@ -96,16 +96,16 @@ function MyOrdersPage() {
   return (
     <>
       <header className="flex items-center justify-between gap-3">
-        <h1 className="text-[21px] leading-[30px] font-bold tracking-tight">My Order</h1>
-        <NotificationBell />
+        <h1 className="text-[19px] leading-[29px] font-bold tracking-tight">My Order</h1>
+        <NotificationBell square />
       </header>
 
-      <div className="mt-2.5 lg:max-w-md">
+      <div className="mt-3 lg:max-w-md">
         <WalletBalanceCard />
       </div>
 
-      <div className="mt-2.5 flex items-center gap-2.5">
-        <label className={cn(chip, "w-[104px] text-muted-foreground transition-[width] duration-200 focus-within:w-44 focus-within:text-foreground")}>
+      <div className="mt-3 flex items-center gap-2.5">
+        <label className={cn(chip, "w-[90px] text-muted-foreground transition-[width] duration-200 focus-within:w-44 focus-within:text-foreground")}>
           <Search className="size-3.5 shrink-0" strokeWidth={2} aria-hidden />
           <input
             type="search"
@@ -156,7 +156,7 @@ function MyOrdersPage() {
         </Popover>
       </div>
 
-      <nav className="mt-2.5 flex justify-between gap-2 lg:justify-start" aria-label="Order status">
+      <nav className="mt-3 flex justify-between gap-1.5 lg:justify-start lg:gap-2.5" aria-label="Order status">
         {ORDER_TABS.map(({ id, label }) => {
           const active = id === tab;
           return (
@@ -170,7 +170,7 @@ function MyOrdersPage() {
               }}
               aria-current={active ? "true" : undefined}
               className={cn(
-                "flex h-[30px] items-center rounded-[10px] px-3 text-[13px] press",
+                "flex h-[30px] items-center rounded-[10px] px-[15px] text-[13.5px] press",
                 active
                   ? "toggle-active toggle-thumb border border-primary/70 font-medium text-foreground"
                   : "glass-chip text-muted-foreground hover:text-foreground",
@@ -182,7 +182,7 @@ function MyOrdersPage() {
         })}
       </nav>
 
-      <section className="order-list mt-2.5 grid gap-1.5 md:grid-cols-2 xl:grid-cols-3" aria-label={`${tab} orders`}>
+      <section className="order-list mt-3 grid gap-2 md:grid-cols-2 xl:grid-cols-3" aria-label={`${tab} orders`}>
         {orders.map((order) => (
           <OrderCard key={order.id} order={order} mine action={<OrderAction order={order} />} />
         ))}

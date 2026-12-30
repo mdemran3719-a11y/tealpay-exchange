@@ -18,7 +18,7 @@ export function WalletBalanceCard() {
   return (
     <section
       aria-label="Wallet Balance"
-      className="glass-chip grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 rounded-[14px] px-3.5 pt-2.5 pb-3"
+      className="glass-chip grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 rounded-[12px] px-[15px] pt-3 pb-3"
     >
       <div className="min-w-0">
         <p className="flex items-center gap-1.5 text-[12px] leading-4 text-muted-foreground">
@@ -31,7 +31,7 @@ export function WalletBalanceCard() {
             className="mt-0.5 flex items-baseline gap-1.5 rounded-md press outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
           >
             <span className="text-[27px] leading-8 font-extrabold tracking-tight tabular-nums">{shown.amount}</span>
-            <span className="text-[15px] font-bold text-muted-foreground">{currency}</span>
+            <span className="text-[16px] font-bold text-muted-foreground">{currency}</span>
             <ChevronDown className="size-4 self-center text-muted-foreground" strokeWidth={2} aria-hidden />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start" className="min-w-28 rounded-xl">
@@ -57,7 +57,7 @@ export function WalletBalanceCard() {
         </Link>
         <Link
           to="/wallet"
-          className="glass-chip mt-auto flex h-[26px] items-center gap-1.5 rounded-[9px] px-2.5 text-[12.5px] font-medium press hover:brightness-125"
+          className="glass-button mt-auto flex h-[23px] items-center gap-1.5 rounded-[8px] px-2.5 text-[12px] font-medium press hover:brightness-125"
         >
           <CirclePlus className="size-3.5" strokeWidth={1.75} aria-hidden />
           Add

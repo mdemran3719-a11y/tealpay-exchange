@@ -2,20 +2,25 @@ import { Bell } from "lucide-react";
 import { useState } from "react";
 
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { cn } from "@/lib/utils";
 
 const SAMPLE_NOTIFICATIONS = [
   { title: "New order available", text: "Order 104876 · bKash · $5" },
   { title: "Rate updated", text: "1 USD = 100 BDT" },
 ];
 
-export function NotificationBell() {
+/** `square` gives the rounded-square bell of the My Order screen. */
+export function NotificationBell({ square = false }: { square?: boolean }) {
   const [unread, setUnread] = useState(true);
 
   return (
     <Popover onOpenChange={(open) => open && setUnread(false)}>
       <PopoverTrigger
         aria-label="Notifications"
-        className="glass-chip relative grid size-[30px] shrink-0 place-items-center rounded-full press hover:brightness-125"
+        className={cn(
+          "glass-chip relative grid shrink-0 place-items-center press hover:brightness-125",
+          square ? "size-[29px] rounded-[8px]" : "size-[30px] rounded-full",
+        )}
       >
         <Bell className="size-4" strokeWidth={1.75} aria-hidden />
         {unread && (

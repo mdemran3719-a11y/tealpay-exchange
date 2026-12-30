@@ -49,7 +49,7 @@ export function OrderCard({ order, action, mine = false }: Props) {
         className={cn(
           "flex items-baseline gap-1.5",
           mine
-            ? "-mx-2 mt-px mb-0.5 rounded-[8px] bg-foreground/[0.08] pl-2"
+            ? "-mx-2 mt-px mb-0.5 rounded-[8px] bg-foreground/[0.13] pl-2"
             : "border-b border-foreground/15 pb-[3px]",
         )}
       >
@@ -61,13 +61,18 @@ export function OrderCard({ order, action, mine = false }: Props) {
         </span>
         {mine ? (
           <span className="ml-auto flex items-center gap-1 self-center text-[11px] font-semibold text-gold tabular-nums">
-            <Clock className="size-3" strokeWidth={2.25} aria-hidden />
+            <Clock className="size-3.5" strokeWidth={2} aria-hidden />
             {order.time}
           </span>
         ) : (
           <span className="ml-auto text-[10px] text-muted-foreground">{order.time}</span>
         )}
-        <span className={cn("price-pill ml-1 min-w-[46px] rounded-[9px] px-2 text-center text-[17px] leading-5 font-extrabold tracking-tight", !mine && "-mr-2")}>
+        <span
+          className={cn(
+            "price-pill ml-1 rounded-[9px] px-2 text-center font-extrabold tracking-tight",
+            mine ? "-my-px min-w-[44px] text-[18px] leading-[23px]" : "-mr-2 min-w-[46px] text-[17px] leading-5",
+          )}
+        >
           {formatUsd(order.usd)}
         </span>
       </header>
