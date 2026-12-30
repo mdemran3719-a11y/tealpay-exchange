@@ -1,10 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Check } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
 import { NotificationBell } from "@/components/notification-bell";
 import { OrderCard } from "@/components/order-card";
 import { SAMPLE_ORDERS, type Order } from "@/lib/orders";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
   validateSearch: (search: Record<string, unknown>): { mode?: "receive" } =>
@@ -60,7 +62,29 @@ function OrdersPage() {
 
       <section className="order-list mt-2.5 grid gap-1.5 md:grid-cols-2 xl:grid-cols-3" aria-label={`${side} orders`}>
         {orders.map((order) => (
-          <OrderCard key={order.id} order={order} added={added.includes(order.id)} onAdd={addOrder} />
+          <OrderCard
+            key={order.id}
+            order={order}
+            action={
+              <button
+                type="button"
+                onClick={() => addOrder(order)}
+                disabled={added.includes(order.id)}
+                className={cn(
+                  "glass-chip -mr-2 press inline-flex h-[19px] items-center gap-1 rounded-[9px] px-2.5 pt-px text-[11.5px] leading-none font-bold hover:brightness-125",
+                  added.includes(order.id) && "text-primary hover:brightness-100",
+                )}
+              >
+                {added.includes(order.id) ? (
+                  <>
+                    <Check className="size-3" strokeWidth={3} aria-hidden /> Added
+                  </>
+                ) : (
+                  "Add Order"
+                )}
+              </button>
+            }
+          />
         ))}
       </section>
     </>

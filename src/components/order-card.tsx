@@ -1,12 +1,15 @@
-import { Check } from "lucide-react";
+import { Clock } from "lucide-react";
+import type { ReactNode } from "react";
 
 import { formatBdt, formatUsd, orderAmounts, type Order } from "@/lib/orders";
 import { cn } from "@/lib/utils";
 
 type Props = {
   order: Order;
-  added: boolean;
-  onAdd: (order: Order) => void;
+  /** The button or status shown at the bottom right. */
+  action: ReactNode;
+  /** My Order look: frosted header strip and a gold clock beside the time. */
+  mine?: boolean;
 };
 
 /** Filled gold coin stack, as in the reference design. */
@@ -32,7 +35,7 @@ function CoinStack({ className }: { className?: string }) {
   );
 }
 
-export function OrderCard({ order, added, onAdd }: Props) {
+export function OrderCard({ order, action, mine = false }: Props) {
   const a = orderAmounts(order.usd);
   const rows = [
     { label: "Send", usd: a.sendUsd, bdt: a.sendBdt, tone: "text-gold" },
@@ -42,15 +45,29 @@ export function OrderCard({ order, added, onAdd }: Props) {
 
   return (
     <article className="glass-card rounded-[11px] px-3 pt-1 pb-1">
-      <header className="flex items-baseline gap-1.5 border-b border-foreground/15 pb-[3px]">
+      <header
+        className={cn(
+          "flex items-baseline gap-1.5",
+          mine
+            ? "-mx-2 mt-px mb-0.5 rounded-[8px] bg-foreground/[0.08] pl-2"
+            : "border-b border-foreground/15 pb-[3px]",
+        )}
+      >
         <h2 className="text-[14px] leading-5 font-bold tracking-tight">Order</h2>
         <span className="text-[10px] text-muted-foreground">{order.id}</span>
         <span className="ml-1 text-[10px] text-muted-foreground">Method:</span>
         <span className="rounded-[3px] bg-tag px-1 text-[8.5px] leading-[12px] font-semibold text-tag-foreground">
           {order.method}
         </span>
-        <span className="ml-auto text-[10px] text-muted-foreground">{order.time}</span>
-        <span className="price-pill -mr-2 ml-1 min-w-[46px] rounded-[9px] px-2 text-center text-[17px] leading-5 font-extrabold tracking-tight">
+        {mine ? (
+          <span className="ml-auto flex items-center gap-1 self-center text-[11px] font-semibold text-gold tabular-nums">
+            <Clock className="size-3" strokeWidth={2.25} aria-hidden />
+            {order.time}
+          </span>
+        ) : (
+          <span className="ml-auto text-[10px] text-muted-foreground">{order.time}</span>
+        )}
+        <span className={cn("price-pill ml-1 min-w-[46px] rounded-[9px] px-2 text-center text-[17px] leading-5 font-extrabold tracking-tight", !mine && "-mr-2")}>
           {formatUsd(order.usd)}
         </span>
       </header>
@@ -75,23 +92,7 @@ export function OrderCard({ order, added, onAdd }: Props) {
           <CoinStack className="size-4" />
           {formatBdt(a.profitBdt)}
         </p>
-        <button
-          type="button"
-          onClick={() => onAdd(order)}
-          disabled={added}
-          className={cn(
-            "glass-chip -mr-2 press inline-flex h-[19px] items-center gap-1 rounded-[9px] px-2.5 pt-px text-[11.5px] leading-none font-bold hover:brightness-125",
-            added && "text-primary hover:brightness-100",
-          )}
-        >
-          {added ? (
-            <>
-              <Check className="size-3" strokeWidth={3} aria-hidden /> Added
-            </>
-          ) : (
-            "Add Order"
-          )}
-        </button>
+        {action}
       </footer>
     </article>
   );

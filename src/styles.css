@@ -202,6 +202,26 @@
     inset 0 1px 0 oklch(1 0 0 / 40%);
 }
 
+/* Yellow call-to-action, as on Pay Now. */
+@utility gold-button {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--gold) 88%, white),
+    color-mix(in oklab, var(--gold) 90%, black)
+  );
+  color: var(--gold-foreground);
+  border: 1px solid color-mix(in oklab, var(--gold) 70%, white);
+  box-shadow:
+    0 0 7px -2px color-mix(in oklab, var(--gold) 45%, transparent),
+    inset 0 1px 0 oklch(1 0 0 / 35%);
+}
+
+@utility hold-badge {
+  background: color-mix(in oklab, var(--gold) 20%, transparent);
+  border: 1px solid color-mix(in oklab, var(--gold) 55%, transparent);
+  color: var(--gold);
+}
+
 @utility nav-bar {
   background: oklch(0.17 0.03 240 / 96%);
   border-top: 1px solid oklch(1 0 0 / 10%);
